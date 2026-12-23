@@ -1,0 +1,12 @@
+# Exemple de configuration Caddy pour publier la console des licences en HTTPS.
+#
+# 1. Remplacez licences.votredomaine.com par votre domaine (enregistrement DNS
+#    de type A pointant vers l'adresse IP de votre VPS).
+# 2. Caddy obtient et renouvelle automatiquement le certificat Let's Encrypt.
+# 3. Dans StockPro, l'adresse du serveur sera : https://licences.votredomaine.com
+#
+# Voir GUIDE_LICENCES.md pour l'installation complète.
+
+licences.votredomaine.com {
+    reverse_proxy 127.0.0.1:8765
+}

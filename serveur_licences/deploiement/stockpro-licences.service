@@ -1,0 +1,20 @@
+# Service systemd du serveur de licences StockPro (Linux / VPS).
+# Installation : voir GUIDE_LICENCES.md (section « Déploiement sur un VPS »).
+
+[Unit]
+Description=Serveur de licences StockPro
+After=network.target
+
+[Service]
+Type=simple
+User=stockpro
+Group=stockpro
+WorkingDirectory=/opt/stockpro-licences
+ExecStart=/usr/bin/python3 /opt/stockpro-licences/serveur.py --host 127.0.0.1 --port 8765 --db /var/lib/stockpro-licences/licences.db
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
